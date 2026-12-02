@@ -4,7 +4,7 @@
 
 ## requirements
  * python 3.10+, pytorch 2.0+   
- * decent-ish GPU (although you could do use_gpu=False in makeFreq), rtx 2060 needs about 15 minutes for 26M tokens
+ * decent-ish GPU (although you could do use_gpu=False in makeFreq), rtx 2060 needs about 5 minutes for 26M tokens
  * you need a big dataset like fineweb 2 data as jsonl for example (getData.py downloads the deu_Latn of fineweb-2, 50k pages)
  * you need stanza, spacy, tqdm, orjson, torch, pyarrow and datatrove (everything else is python standard library)
 
@@ -16,18 +16,18 @@
 * run to get data: `` python getData.py `` (this creates the file fineweb_data_de.jsonl) <br>
 
 ## run
-* then scan the data: `` python makeFreq.py `` <br> (takes about 15 minutes for me on rtx 2060 for 50k documents, ~26 million tokens)
+* then scan the data: `` python makeFreq.py `` <br> (takes about 5 minutes for me on rtx 2060 for 50k documents, ~26 million tokens)
 
 ## output
 the output (word_frequency_de.csv) should look something like this (might need to be cleaned up):
 ```
 word,upos,count
-der,DET,637044
-und,CCONJ,610308
-die,DET,587806
-in,ADP,523097
-dem,DET,442687
-von,ADP,253497
+und,CCONJ,610218
+die,DET,592673
+der,DET,592420
+in,ADP,353268
+von,ADP,226107
+den,DET,222491
 ...
 ```
 about 1.2 million lines of csv (only cleaning pos: PUNCT, SYM and X)
